@@ -1,0 +1,35 @@
+﻿@model TeamMemberCreateVM
+
+@{
+    ViewData["Title"] = "Add new Team Member";
+}
+
+<div class="container">
+    <div class="row">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label>Fullname</label>
+                <input asp-for="FullName" class="form-control" placeholder="fullname">
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="exampleFormControlSelect1">Speciality select</label>
+                <select class="form-control" asp-for="SpecialityID" asp-items="@ViewBag.Specialities">
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Image</label>
+                <input asp-for="ImageFile" type="file" class="form-control">
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add</button>
+            <a asp-controller="TeamMember" asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
